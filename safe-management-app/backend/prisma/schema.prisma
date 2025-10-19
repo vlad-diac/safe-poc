@@ -28,6 +28,9 @@ model SafeSession {
   transactions      Transaction[]
   transactionSync   TransactionSync?
   draftTransactions DraftTransaction[]
+  vendors           Vendor[]
+  tasks             Task[]
+  taskBatches       TaskBatch[]
 }
 
 model PaymentLink {
@@ -136,6 +139,96 @@ model DraftTransaction {
   
   // Relations
   session         SafeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  
+  @@index([sessionId])
+  @@index([status])
+  @@index([safeTxHash])
+}
+
+model Vendor {
+  id          String   @id @default(uuid())
+  sessionId   String   // Admin's session (Safe wallet owner)
+  
+  // Vendor Details
+  name        String
+  address     String
+  description String?
+  category    String?  // e.g., "contractor", "service", "supplier"
+  
+  // Metadata
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  
+  // Relations
+  session     SafeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  tasks       Task[]
+  
+  @@unique([sessionId, address]) // Prevent duplicate vendors per session
+  @@index([sessionId])
+}
+
+model Task {
+  id            String   @id @default(uuid())
+  sessionId     String   // Admin's session (Safe wallet)
+  vendorId      String   // Reference to Vendor
+  
+  // Payment Details
+  amount        String
+  token         String   @default("USDS")
+  description   String?
+  
+  // Status Flow: needs_invoice → ready_to_post → batched → proposed
+  status        String   @default("needs_invoice")
+  
+  // Invoice Management
+  hasInvoice    Boolean  @default(false)
+  invoiceUrl    String?
+  
+  // Grouping
+  month         DateTime // For grouping tasks by month
+  
+  // Batch Association
+  batchId       String?
+  
+  // Timestamps
+  createdAt     DateTime @default(now())
+  updatedAt     DateTime @updatedAt
+  
+  // Relations
+  session       SafeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  vendor        Vendor      @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  batch         TaskBatch?  @relation(fields: [batchId], references: [id])
+  
+  @@index([sessionId, status, month])
+  @@index([vendorId])
+  @@index([month])
+  @@index([batchId])
+}
+
+model TaskBatch {
+  id              String   @id @default(uuid())
+  sessionId       String
+  
+  // Safe Transaction
+  safeTxHash      String   @unique
+  transactionData String   @db.Text  // JSON: Full Safe transaction object
+  
+  // Status Flow: proposed → executed
+  status          String   @default("proposed")
+  
+  // Signature
+  senderAddress   String?
+  senderSignature String?  @db.Text
+  
+  // Timestamps
+  proposedAt      DateTime @default(now())
+  executedAt      DateTime?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+  
+  // Relations
+  session         SafeSession @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  tasks           Task[]
   
   @@index([sessionId])
   @@index([status])

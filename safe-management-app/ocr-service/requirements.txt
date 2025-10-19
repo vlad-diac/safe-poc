@@ -1,0 +1,17 @@
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-multipart==0.0.12
+pydantic==2.9.2
+
+# Transformers and ML dependencies
+transformers>=4.40.0
+torch>=2.0.0
+accelerate>=0.27.0
+pillow>=10.0.0
+pymupdf>=1.23.0
+
+# Flash Attention (optional but recommended for performance)
+# Requires CUDA Toolkit to be installed for compilation
+# If installation fails, the code will automatically fall back to standard attention
+# flash-attn>=2.0.0
+

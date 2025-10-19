@@ -6,11 +6,12 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Alert, AlertDescription } from '@/components/ui/alert';
-import { Send, Loader2, CheckCircle2, AlertTriangle, Wallet, X } from 'lucide-react';
+import { Send, Loader2, CheckCircle2, AlertTriangle, Wallet, X, CirclePlus } from 'lucide-react';
 import { useSafe } from '@/app/providers/SafeProvider';
 import { toast } from 'sonner';
 import { parseEther } from 'ethers';
 import { useRouter } from 'next/navigation';
+import { PaymentTaskModal } from '@/components/PaymentTaskModal';
 
 interface Recipient {
   address: string;
@@ -49,6 +50,7 @@ export default function CreateTransactionPage() {
   const [submitting, setSubmitting] = useState(false);
   const [txHash, setTxHash] = useState<string | null>(null);
   const [checkingOwnership, setCheckingOwnership] = useState(true);
+  const [isTaskModalOpen, setIsTaskModalOpen] = useState(false);
 
   // Get Safe context
   const { safeClient, connectedWallet, isOwner, session } = useSafe();
@@ -259,10 +261,29 @@ export default function CreateTransactionPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       {/* Header */}
-      <div>
-        <h1 className="text-3xl font-bold">Create Transaction</h1>
-        <p className="text-muted-foreground">Propose a new transaction to your Safe</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold">Create Transaction</h1>
+          <p className="text-muted-foreground">Propose a new transaction to your Safe</p>
+        </div>
+        <Button
+          onClick={() => setIsTaskModalOpen(true)}
+          className="gap-2 bg-gradient-to-r from-[#292524] to-[#44403C] hover:from-[#44403C] hover:to-[#292524] shadow-xs"
+        >
+          <CirclePlus className="h-4 w-4" />
+          New payment task
+        </Button>
       </div>
+
+      {/* Payment Task Modal */}
+      <PaymentTaskModal 
+        open={isTaskModalOpen} 
+        onOpenChange={setIsTaskModalOpen}
+        onSuccess={() => {
+          toast.success('Payment task created! Redirecting to Tasks page...');
+          setTimeout(() => router.push('/safe/tasks'), 1500);
+        }}
+      />
 
       {/* Connection Status Alerts */}
       {!connectedWallet && (

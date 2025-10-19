@@ -10,6 +10,9 @@ const transactionsRoutes = require('./routes/transactions.routes');
 const pricesRoutes = require('./routes/prices.routes');
 const batchTransactionsRoutes = require('./routes/batch-transactions.routes');
 const tokensRoutes = require('./routes/tokens.routes');
+const tasksRoutes = require('./routes/tasks.routes');
+const ocrRoutes = require('./routes/ocr.routes');
+const vendorsRoutes = require('./routes/vendors.routes');
 
 const app = express();
 const PORT = process.env.PORT || 5000;
@@ -34,6 +37,9 @@ app.use('/api/transactions', transactionsRoutes);
 app.use('/api/prices', pricesRoutes);
 app.use('/api/batch-transactions', batchTransactionsRoutes);
 app.use('/api/tokens', tokensRoutes);
+app.use('/api/tasks', tasksRoutes);
+app.use('/api/ocr', ocrRoutes);
+app.use('/api/vendors', vendorsRoutes);
 
 // 404 handler
 app.use((req, res) => {
@@ -63,6 +69,9 @@ app.listen(PORT, () => {
   console.log(`   - Prices: http://localhost:${PORT}/api/prices/*`);
   console.log(`   - Batch Transactions: http://localhost:${PORT}/api/batch-transactions`);
   console.log(`   - Tokens: http://localhost:${PORT}/api/tokens`);
+  console.log(`   - Tasks: http://localhost:${PORT}/api/tasks`);
+  console.log(`   - OCR: http://localhost:${PORT}/api/ocr/*`);
+  console.log(`   - Vendors: http://localhost:${PORT}/api/vendors/:sessionId`);
 });
 
 module.exports = app;

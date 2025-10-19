@@ -11,6 +11,8 @@ safe-management-app/frontend/.env.local
 safe-management-app/backend/dist/
 safe-management-app/frontend/.next/
 safe-management-app/frontend/out/
+safe-management-app/ocr-service/venv/
+safe-management-app/ocr-service/venvwsl/
 
 # Docker
 docker/.env
@@ -28,3 +30,6 @@ safe-management-app/PHASE2_COMPLETE.md
 safe-management-app/PHASE4_COMPLETE.md
 safe-management-app/PHASE4_FIX.md
 safe-management-app/REFACTORING_PLAN.md
+safe-management-app/pdf-ocr-service.md
+safe-management-app/PHASE3_COMPLETE.md
+safe-management-app/UPDATED_TASK_WORKFLOW.md

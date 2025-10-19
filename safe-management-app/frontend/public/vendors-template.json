@@ -1,0 +1,78 @@
+{
+  "_comment": "This file demonstrates three supported JSON formats for importing vendors",
+  
+  "_format1_safe_wallet_export": {
+    "version": "3.0",
+    "data": {
+      "addressBook": {
+        "1": {
+          "0x5f390e736231Ff967b9fB6C57Aceee4a7E2A6634": "Amatsu",
+          "0xeaef8fb615a7d5ab6a356dec0549fd749460e970": "BA Labs"
+        },
+        "137": {
+          "0xef5192145cA22078Db5Ad0A3F3e7f9ED78bCd2dd": "Certora Polygon"
+        }
+      }
+    }
+  },
+  
+  "_format2_vendors_array": {
+    "vendors": [
+      {
+        "name": "Amatsu",
+        "address": "0x5f390e736231Ff967b9fB6C57Aceee4a7E2A6634",
+        "description": "Blockchain consulting services",
+        "category": "Contractor"
+      },
+      {
+        "name": "BA Labs",
+        "address": "0xeaef8fb615a7d5ab6a356dec0549fd749460e970",
+        "description": "Development services",
+        "category": "Contractor"
+      }
+    ]
+  },
+  
+  "_format3_simple_array": [
+    {
+      "name": "Certora",
+      "address": "0xef5192145cA22078Db5Ad0A3F3e7f9ED78bCd2dd",
+      "description": "Security auditing",
+      "category": "Service"
+    },
+    {
+      "name": "Chainlink",
+      "address": "0xac87d479b7ce97763164881f35387214e67b8Fcd",
+      "description": "Oracle services",
+      "category": "Service"
+    }
+  ],
+  
+  "vendors": [
+    {
+      "name": "Amatsu",
+      "address": "0x5f390e736231Ff967b9fB6C57Aceee4a7E2A6634",
+      "description": "Blockchain consulting services",
+      "category": "Contractor"
+    },
+    {
+      "name": "BA Labs",
+      "address": "0xeaef8fb615a7d5ab6a356dec0549fd749460e970",
+      "description": "Development services",
+      "category": "Contractor"
+    },
+    {
+      "name": "Certora",
+      "address": "0xef5192145cA22078Db5Ad0A3F3e7f9ED78bCd2dd",
+      "description": "Security auditing",
+      "category": "Service"
+    },
+    {
+      "name": "Chainlink",
+      "address": "0xac87d479b7ce97763164881f35387214e67b8Fcd",
+      "description": "Oracle services",
+      "category": "Service"
+    }
+  ]
+}
+

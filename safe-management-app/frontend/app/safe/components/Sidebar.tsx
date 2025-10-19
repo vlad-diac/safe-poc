@@ -22,7 +22,7 @@ export function Sidebar({ onSettingsClick }: SidebarProps) {
 
   const navItems = [
     { href: '/safe', label: 'Updates', icon: Bell, badge: 23 },
-    { href: '/safe/transactions', label: 'Tasks', icon: ClipboardList, badge: 9 },
+    { href: '/safe/tasks', label: 'Tasks', icon: ClipboardList, badge: 9 },
     { href: '/safe/transactions', label: 'Transactions', icon: History },
     { href: '/safe/vendors', label: 'Vendors', icon: Store },
     { href: '/safe/wallets', label: 'Wallets', icon: Wallet },
