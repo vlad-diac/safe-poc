@@ -58,6 +58,39 @@ router.post('/create', async (req, res) => {
     // Create tasks
     const createdTasks = await taskService.createTasks(sessionId, taskMonth, tasks);
 
+    // Broadcast TASK_CREATED event for each task via SSE
+    if (global.sseClients && createdTasks.length > 0) {
+      createdTasks.forEach(task => {
+        const event = {
+          type: 'TASK_CREATED',
+          taskId: task.id,
+          sessionId: task.sessionId,
+          creatorWallet: task.session?.safeAddress || 'Unknown',
+          vendorAddress: task.vendor?.address,
+          vendorName: task.vendor?.name,
+          amount: task.amount,
+          token: task.token,
+          description: task.description,
+          month: task.month,
+          status: task.status,
+          timestamp: new Date().toISOString(),
+        };
+
+        // Broadcast to all clients of this session
+        global.sseClients.forEach(client => {
+          if (client.sessionId === sessionId) {
+            try {
+              client.res.write(`data: ${JSON.stringify(event)}\n\n`);
+            } catch (error) {
+              console.error('Failed to send SSE event:', error);
+            }
+          }
+        });
+
+        console.log(`📢 Task created event broadcasted for task ${task.id}`);
+      });
+    }
+
     res.status(201).json({
       success: true,
       tasks: createdTasks,
